@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import './App.css';
 
 const API_BASE = 'http://api.oldmestermc.hu/api/compose';
-
+const API2_BASE = 'http://api.oldmestermc.hu/api/docker';
 function App() {
   const [projects, setProjects] = useState([]);
   const [selectedProject, setSelectedProject] = useState('');
@@ -13,7 +13,7 @@ function App() {
   const [statusMessage, setStatusMessage] = useState('');
 
   useEffect(() => {
-    fetch(`${API_BASE}`)
+    fetch(`${API2_BASE}/compose-paths`)
         .then(res => res.json())
         .then(setProjects);
   }, []);
