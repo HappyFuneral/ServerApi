@@ -45,11 +45,6 @@ public class DockerComposeController {
         return output.toString().trim();
     }
 
-    @PostMapping("/{project}/up")
-    public Map<String, String> composeUp() throws Exception {
-        runComposeCommand("up", "-d");
-        return Map.of("status", "containers started");
-    }
 
     @PostMapping("/{project}/down")
     public Map<String, String> composeDown() throws Exception {
