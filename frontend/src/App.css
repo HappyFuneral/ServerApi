@@ -1,0 +1,36 @@
+.App {
+  font-family: sans-serif;
+  padding: 2rem;
+  max-width: 900px;
+  margin: auto;
+}
+
+button {
+  margin: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 0.5rem;
+}
+
+pre {
+  background-color: #f4f4f4;
+  padding: 1rem;
+  max-height: 300px;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.log-section {
+  margin-top: 2rem;
+}
