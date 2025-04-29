@@ -1,0 +1,27 @@
+network:
+  mcnet:
+    external: true
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./compose-projects:/compose-projects
+    environment:
+      - COMPOSE_BASE=/compose-projects
+    restart: unless-stopped
+    networks:
+      - mcnet
+  frontend:
+    build:
+      context: .
+      dockerfile: src/Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      - docker-api
+    restart: unless-stopped

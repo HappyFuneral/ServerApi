@@ -1,0 +1,107 @@
+package org.justice.controller;
+
+
+
+import org.springframework.web.bind.annotation.*;
+
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.InputStreamReader;
+import java.util.*;
+
+@RestController
+@RequestMapping("/api/compose")
+public class DockerComposeController {
+
+    // Ahol a docker-compose.yml található
+    private final String composeBase = System.getenv("COMPOSE_BASE");
+
+    private File getProjectDir(String project) {
+        return new File(composeBase + "/" + project);
+    }
+
+    private String runComposeCommand(String project, String... args) throws Exception {
+        List<String> command = new ArrayList<>();
+        command.add("docker");
+        command.add("compose");
+        command.addAll(Arrays.asList(args));
+
+        ProcessBuilder pb = new ProcessBuilder(command);
+        pb.directory(getProjectDir(project));
+        Process process = pb.start();
+
+        BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
+        StringBuilder output = new StringBuilder();
+        String line;
+        while ((line = reader.readLine()) != null) {
+            output.append(line).append("\n");
+        }
+
+        int exitCode = process.waitFor();
+        if (exitCode != 0) {
+            throw new RuntimeException("Hiba a parancs futtatásakor: " + String.join(" ", command));
+        }
+
+        return output.toString().trim();
+    }
+
+    @PostMapping("/{project}/up")
+    public Map<String, String> composeUp() throws Exception {
+        runComposeCommand("up", "-d");
+        return Map.of("status", "containers started");
+    }
+
+    @PostMapping("/{project}/down")
+    public Map<String, String> composeDown() throws Exception {
+        runComposeCommand("down");
+        return Map.of("status", "containers stopped");
+    }
+
+    @GetMapping("/{project}/services")
+    public Map<String, List<String>> listServices() throws Exception {
+        String output = runComposeCommand("config", "--services");
+        List<String> services = Arrays.asList(output.split("\n"));
+        return Map.of("services", services);
+    }
+
+    @GetMapping("/{project}/containers")
+    public List<Map<String, String>> listContainers() throws Exception {
+        String output = runComposeCommand("ps");
+        List<Map<String, String>> containers = new ArrayList<>();
+        String[] lines = output.split("\n");
+
+        if (lines.length < 2) return containers;
+
+        for (int i = 2; i < lines.length; i++) { // skip header
+            String[] parts = lines[i].trim().split("\\s{2,}");
+            if (parts.length >= 3) {
+                Map<String, String> container = new HashMap<>();
+                container.put("name", parts[0]);
+                container.put("status", parts[1]);
+                container.put("port", parts.length >= 4 ? parts[3] : "");
+                containers.add(container);
+            }
+        }
+        return containers;
+    }
+
+    @GetMapping("/{project}/logs/{service}")
+    public Map<String, String> getLogs(@PathVariable String service) throws Exception {
+        String logs = runComposeCommand("logs", "--no-color", "--tail", "50", service);
+        return Map.of("logs", logs);
+    }
+
+    @PostMapping("/{project}/up")
+    public Map<String, String> up(@PathVariable String project) throws Exception {
+        runComposeCommand(project, "up", "-d");
+        return Map.of("status", "started");
+    }
+
+    @GetMapping
+    public List<String> listProjects() {
+        File base = new File(composeBase);
+        return Arrays.stream(Objects.requireNonNull(base.listFiles(File::isDirectory)))
+                .map(File::getName)
+                .toList();
+    }
+}
