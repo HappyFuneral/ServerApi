@@ -13,7 +13,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
       - ./compose-projects:/compose-projects
     environment:
-      - COMPOSE_BASE=/compose-projects
+      - COMPOSE_BASE=/root/oldmmc
     restart: unless-stopped
     networks:
       - mcnet
