@@ -47,21 +47,21 @@ public class DockerComposeController {
 
 
     @PostMapping("/{project}/down")
-    public Map<String, String> composeDown() throws Exception {
-        runComposeCommand("down");
+    public Map<String, String> composeDown(@PathVariable String project) throws Exception {
+        runComposeCommand(project,"down");
         return Map.of("status", "containers stopped");
     }
 
     @GetMapping("/{project}/services")
-    public Map<String, List<String>> listServices() throws Exception {
-        String output = runComposeCommand("config", "--services");
+    public Map<String, List<String>> listServices(@PathVariable String project) throws Exception {
+        String output = runComposeCommand(project,"config", "--services");
         List<String> services = Arrays.asList(output.split("\n"));
         return Map.of("services", services);
     }
 
     @GetMapping("/{project}/containers")
-    public List<Map<String, String>> listContainers() throws Exception {
-        String output = runComposeCommand("ps");
+    public List<Map<String, String>> listContainers(@PathVariable String project) throws Exception {
+        String output = runComposeCommand(project,"ps");
         List<Map<String, String>> containers = new ArrayList<>();
         String[] lines = output.split("\n");
 
@@ -81,8 +81,8 @@ public class DockerComposeController {
     }
 
     @GetMapping("/{project}/logs/{service}")
-    public Map<String, String> getLogs(@PathVariable String service) throws Exception {
-        String logs = runComposeCommand("logs", "--no-color", "--tail", "50", service);
+    public Map<String, String> getLogs(@PathVariable String service, @PathVariable String project) throws Exception {
+        String logs = runComposeCommand(project,"logs", "--no-color", "--tail", "50", service);
         return Map.of("logs", logs);
     }
 
