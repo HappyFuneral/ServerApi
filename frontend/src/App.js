@@ -13,7 +13,7 @@ function App() {
   const [statusMessage, setStatusMessage] = useState('');
 
   useEffect(() => {
-    fetch(`${API2_BASE}/compose-paths`)
+    fetch(`${API_BASE}`)
         .then(res => res.json())
         .then(setProjects);
   }, []);
