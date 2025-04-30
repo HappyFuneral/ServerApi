@@ -15,8 +15,6 @@ RUN apt-get update && \
     curl -SL https://github.com/docker/compose/releases/latest/download/docker-compose-linux-x86_64 -o /usr/local/bin/docker-compose && \
     chmod +x /usr/local/bin/docker-compose
 
-# (opcionális: ellenőrzés)
-RUN docker --version && docker compose version
 
 WORKDIR /app
 COPY --from=builder /app/target/*.jar app.jar
