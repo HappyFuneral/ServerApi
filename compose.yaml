@@ -8,9 +8,9 @@ services:
       - "8080:8080"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock # Docker daemon elérés
-      - ./compose-projects:/app/compose-projects      # Külső compose fájlok megosztása
+      - ./compose-projects:/home/dockerapi/ServerApi/compose-projects    # Külső compose fájlok megosztása
     environment:
-      - COMPOSE_BASE=/app/compose-projects
+      - COMPOSE_BASE=/home/dockerapi/ServerApi/compose-projects
     restart: unless-stopped
     networks:
       - mcnet
