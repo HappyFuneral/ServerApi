@@ -36,7 +36,7 @@ function App() {
     setSelectedService(service);
     const res = await fetch(`${API_BASE}/${selectedProject}/logs`);
     const data = await res.json();
-    setLogs(data.logs || 'Nincs log.');
+    setLogs(data || 'Nincs log.');
   };
 
   const composeUp = async () => {
