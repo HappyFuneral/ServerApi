@@ -10,8 +10,10 @@ FROM eclipse-temurin:21-jdk
 
 # Install Docker CLI (Ubuntu-based)
 RUN apt-get update && \
-    apt-get install snap && snap install docker \
+    apt-get install -y docker.io docker-compose-plugin && \
     rm -rf /var/lib/apt/lists/*
+
+# (opcionálisan ellenőrzés)
 
 WORKDIR /app
 COPY --from=builder /app/target/*.jar app.jar
