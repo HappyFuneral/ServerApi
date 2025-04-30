@@ -10,7 +10,7 @@ FROM eclipse-temurin:21-jdk
 
 # Install Docker CLI (Ubuntu-based)
 RUN apt-get update && \
-    apt-get install -y docker.io && \
+    apt-get install snap && snap install docker \
     rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
