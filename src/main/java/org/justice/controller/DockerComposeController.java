@@ -24,6 +24,8 @@ public class DockerComposeController {
         List<String> command = new ArrayList<>();
         command.add("docker");
         command.add("compose");
+        command.add("-f");
+        command.add(getProjectDir(project).getAbsolutePath());
         command.addAll(Arrays.asList(args));
 
         ProcessBuilder pb = new ProcessBuilder(command);
