@@ -10,7 +10,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock # Docker daemon elérés
       - ./compose-projects:/compose-projects      # Külső compose fájlok megosztása
     environment:
-      - COMPOSE_BASE=/compose-projects
+      - COMPOSE_BASE=/home/dockerapi/ServerApi/compose-projects
     restart: unless-stopped
     networks:
       - mcnet
