@@ -4,6 +4,7 @@ WORKDIR /app
 COPY pom.xml .
 COPY src ./src
 RUN mvn clean package -DskipTests
+RUN snap install docker
 
 # 2. Create the final image
 FROM eclipse-temurin:21-jdk

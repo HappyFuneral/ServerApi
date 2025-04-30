@@ -14,7 +14,6 @@ services:
       - ./compose-projects:/compose-projects
     environment:
       - COMPOSE_BASE=/compose-projects
-      - PATH=/usr/bin:/bin:/usr/bin
     restart: unless-stopped
     networks:
       - mcnet

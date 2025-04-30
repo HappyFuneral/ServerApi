@@ -28,8 +28,6 @@ public class DockerComposeController {
 
         ProcessBuilder pb = new ProcessBuilder(command);
         pb.directory(getProjectDir(project));
-        Map<String, String> env = pb.environment();
-        env.put("PATH", "/usr/bin:/bin:/usr/local/bin");
         Process process = pb.start();
 
         BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
