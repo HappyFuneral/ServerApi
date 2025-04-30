@@ -22,8 +22,7 @@ public class DockerComposeController {
 
     private String runComposeCommand(String project, String... args) throws Exception {
         List<String> command = new ArrayList<>();
-        command.add("docker");
-        command.add("compose");
+        command.add("docker-compose");
         command.addAll(Arrays.asList(args));
 
         ProcessBuilder pb = new ProcessBuilder(command);
