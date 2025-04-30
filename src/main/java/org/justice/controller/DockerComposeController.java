@@ -4,6 +4,7 @@ package org.justice.controller;
 
 import org.springframework.web.bind.annotation.*;
 
+
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.InputStreamReader;
@@ -83,10 +84,16 @@ public class DockerComposeController {
         return containers;
     }
 
-    @GetMapping("/{project}/logs/{service}")
-    public Map<String, String> getLogs(@PathVariable String service, @PathVariable String project) throws Exception {
-        String logs = runComposeCommand(project,"logs", "--no-color", "--tail", "50", service);
-        return Map.of("logs", logs);
+    @GetMapping("/{project}/logs/")
+    public List<String> getLogs(@PathVariable String project) throws Exception {
+        File logs = new File(getProjectDir(project)+"/data/logs/latest.txt");
+        List<String> log = new ArrayList<>();
+        Scanner reader = new Scanner(logs);
+        while (reader.hasNextLine()) {
+            String data = reader.nextLine();
+            log.add(data);
+        }
+        return log;
     }
 
     @PostMapping("/{project}/up")
