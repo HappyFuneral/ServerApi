@@ -14,8 +14,8 @@ FROM eclipse-temurin:21-jdk
 RUN apt-get update && \
     apt-get install -y docker.io && \
     curl -SL https://github.com/docker/compose/releases/latest/download/docker-compose-linux-x86_64 -o /usr/local/bin/docker-compose && \
-    apt-get install podman-docker -y && \
-    chmod +x /usr/local/bin/docker-compose
+    chmod +x /usr/local/bin/docker-compose && \
+    chmod +x /usr/local/bin/docker
 
 
 WORKDIR /app
