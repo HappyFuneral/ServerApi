@@ -22,7 +22,7 @@ public class DockerComposeController {
 
     private String runComposeCommand(String project, String... args) throws Exception {
         List<String> command = new ArrayList<>();
-        command.add("docker");
+        command.add("/usr/bin/docker"); // vagy ahol van
         command.add("compose");
         command.addAll(Arrays.asList(args));
 
