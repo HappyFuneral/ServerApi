@@ -28,7 +28,9 @@ public class DockerComposeController {
 
         ProcessBuilder pb = new ProcessBuilder(command);
         pb.directory(getProjectDir(project));
+        pb.inheritIO(); // debughoz jó
         Process process = pb.start();
+
 
         BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
         StringBuilder output = new StringBuilder();

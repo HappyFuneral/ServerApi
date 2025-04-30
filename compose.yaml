@@ -1,6 +1,3 @@
-networks:
-  mcnet:
-    external: true
 services:
   api:
     container_name: api
@@ -10,13 +7,15 @@ services:
     ports:
       - "8080:8080"
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-      - ./compose-projects:/compose-projects
+      - /var/run/docker.sock:/var/run/docker.sock # Docker daemon elérés
+      - ./compose-projects:/compose-projects      # Külső compose fájlok megosztása
     environment:
       - COMPOSE_BASE=/compose-projects
     restart: unless-stopped
     networks:
       - mcnet
+    user: root # szükséges lehet a docker futtatásához
+
   frontend:
     build:
       context: .
@@ -26,3 +25,7 @@ services:
     depends_on:
       - api
     restart: unless-stopped
+
+networks:
+  mcnet:
+    external: true

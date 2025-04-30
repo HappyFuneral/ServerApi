@@ -5,13 +5,17 @@ COPY pom.xml .
 COPY src ./src
 RUN mvn clean package -DskipTests
 
-# 2. Create the final image
+# 2. Final image with docker CLI
 FROM eclipse-temurin:21-jdk
+
+# Install Docker CLI (Ubuntu-based)
+RUN apt-get update && \
+    apt-get install -y docker.io && \
+    rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 COPY --from=builder /app/target/*.jar app.jar
-RUN apt install snap && snap install docker
 
-# Set timezone and permissions
 ENV TZ=Europe/Budapest
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]
