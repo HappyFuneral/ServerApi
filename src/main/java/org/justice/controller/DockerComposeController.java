@@ -41,7 +41,8 @@ public class DockerComposeController {
 
         int exitCode = process.waitFor();
         if (exitCode != 0) {
-            throw new RuntimeException("Hiba a parancs futtatásakor: " + String.join(" ", command));
+            throw new RuntimeException("Hiba a parancs futtatásakor: " + String.join(" ", command) +
+                    "\nKimenet:\n" + output.toString());
         }
 
         return output.toString().trim();
