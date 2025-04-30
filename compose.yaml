@@ -14,8 +14,6 @@ services:
     restart: unless-stopped
     networks:
       - mcnet
-    user: root # szükséges lehet a docker futtatásához
-
   frontend:
     build:
       context: .
