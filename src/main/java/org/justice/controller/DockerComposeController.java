@@ -25,7 +25,7 @@ public class DockerComposeController {
         command.add("docker");
         command.add("compose");
         command.add("-f");
-        command.add(getProjectDir(project).getAbsolutePath());
+        command.add(getProjectDir(project).getAbsolutePath()+"/compose.yaml");
         command.addAll(Arrays.asList(args));
 
         ProcessBuilder pb = new ProcessBuilder(command);
