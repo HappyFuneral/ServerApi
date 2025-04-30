@@ -89,7 +89,7 @@ public class DockerComposeController {
 
     @PostMapping("/{project}/up")
     public Map<String, String> up(@PathVariable String project) throws Exception {
-        runComposeCommand(project, "up", "-d");
+        runComposeCommand(project, "up", "-d","--build");
         return Map.of("status", "started");
     }
 
