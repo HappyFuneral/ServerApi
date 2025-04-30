@@ -4,12 +4,12 @@ WORKDIR /app
 COPY pom.xml .
 COPY src ./src
 RUN mvn clean package -DskipTests
-RUN apt install snap && snap install docker
 
 # 2. Create the final image
 FROM eclipse-temurin:21-jdk
 WORKDIR /app
 COPY --from=builder /app/target/*.jar app.jar
+RUN apt install snap && snap install docker
 
 # Set timezone and permissions
 ENV TZ=Europe/Budapest
