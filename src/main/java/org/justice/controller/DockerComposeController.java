@@ -33,7 +33,6 @@ public class DockerComposeController {
         pb.inheritIO(); // debughoz jó
         Process process = pb.start();
 
-
         BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
         StringBuilder output = new StringBuilder();
         String line;

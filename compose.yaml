@@ -14,7 +14,7 @@ services:
     restart: unless-stopped
     networks:
       - mcnet
-    user: root
+    user: 0:0
   frontend:
     build:
       context: .
