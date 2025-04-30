@@ -86,7 +86,7 @@ public class DockerComposeController {
 
     @GetMapping("/{project}/logs")
     public List<String> getLogs(@PathVariable String project) throws Exception {
-        File logs = new File(getProjectDir(project)+"/data/logs/latest.txt");
+        File logs = new File(getProjectDir(project)+"/data/logs/latest.log");
         List<String> log = new ArrayList<>();
         Scanner reader = new Scanner(logs);
         while (reader.hasNextLine()) {
