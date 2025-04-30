@@ -11,8 +11,8 @@ FROM eclipse-temurin:21-jdk
 # Telepítsük a Docker CLI-t és a Compose plugint a hivatalos Docker repositoryból
 # Ez telepíti a docker.io-t
 RUN apt-get update && \
-    apt-get install -y docker.io &&  \
-    podman-docker && \
+    apt-get install -y docker.io && \
+    apt-get install podman-docker && \
     curl -SL https://github.com/docker/compose/releases/latest/download/docker-compose-linux-x86_64 -o /usr/local/bin/docker-compose && \
     chmod +x /usr/local/bin/docker-compose
 
