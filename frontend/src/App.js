@@ -113,7 +113,10 @@ function App() {
               {logs && (
                   <div className="log-section">
                     <h2>📜 Logok: {selectedService}</h2>
-                    <pre>{logs}</pre>
+                    <pre>{logs.map(log =>
+                        (
+                            <p>{log}</p>
+                        ))}</pre>
                   </div>
               )}
             </>
