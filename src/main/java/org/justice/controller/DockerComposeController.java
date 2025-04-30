@@ -24,14 +24,13 @@ public class DockerComposeController {
         List<String> command = new ArrayList<>();
         command.add("docker");
         command.add("compose");
-        command.add("-f");
-        command.add(getProjectDir(project).getAbsolutePath()+"/compose.yml");
         command.addAll(Arrays.asList(args));
 
         ProcessBuilder pb = new ProcessBuilder(command);
         pb.directory(getProjectDir(project));
         pb.inheritIO(); // debughoz jó
         Process process = pb.start();
+
 
         BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
         StringBuilder output = new StringBuilder();
