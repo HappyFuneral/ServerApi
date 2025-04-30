@@ -34,7 +34,7 @@ function App() {
 
   const fetchLogs = async (service) => {
     setSelectedService(service);
-    const res = await fetch(`${API_BASE}/${selectedProject}/logs/${service}`);
+    const res = await fetch(`${API_BASE}/${selectedProject}/logs`);
     const data = await res.json();
     setLogs(data.logs || 'Nincs log.');
   };
