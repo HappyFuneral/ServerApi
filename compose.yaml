@@ -15,7 +15,8 @@ services:
     networks:
       - mcnet
     user: 0:0
-
+    depends_on:
+      - appdb
   frontend:
     build:
       context: .
@@ -24,6 +25,21 @@ services:
       - "3001:80"
     depends_on:
       - api
+    restart: unless-stopped
+  appdb:
+    image: mysql:latest
+    container_name: appdb
+    user: 0:0
+    volumes:
+      - ./database/init.sql:/var/lib/mysql//init.sql
+      - ./database/data:/var/lib/mysql/
+    environment:
+      TZ: Europe/Budapest
+      MYSQL_ROOT_PASSWORD: dockerapi
+      MYSQL_DATABASE: apidb
+    networks:
+      - mcnet
+    working_dir: /data
     restart: unless-stopped
 
 networks:
