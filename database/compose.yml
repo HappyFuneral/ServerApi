@@ -5,7 +5,7 @@ networks:
 services:
   apidb:
     image: mysql:latest
-    container_name: apidb
+    container_name: appdb
     user: 0:0
     volumes:
       - ./init.sql:/data/application/init.sql
