@@ -39,7 +39,7 @@ public class CustomUserDetailsService implements UserDetailsService {
     }
 
     private Collection<? extends GrantedAuthority> getAuthorities(User user) {
-        return user.getGroups().stream()
+        return user.getRoles().stream()
                 .map(role -> new SimpleGrantedAuthority("GROUP_" + role.getName()))
                 .collect(Collectors.toList());
     }
