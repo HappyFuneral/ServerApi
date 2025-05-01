@@ -25,6 +25,7 @@ public class User {
     private Set<Permission> permissions;
 
     @ManyToMany(fetch = FetchType.EAGER)
+    @Column(name = "user_groups")
     private Set<Group> groups;
 
 }
