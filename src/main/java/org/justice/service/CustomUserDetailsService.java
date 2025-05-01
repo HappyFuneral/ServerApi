@@ -14,9 +14,9 @@ import org.springframework.stereotype.Service;
 import java.util.Collection;
 import java.util.stream.Collectors;
 
-@Service
-public class CustomUserDetailsService implements UserDetailsService {
+public class CustomUserDetailsService  {
 
+    /*
     @Autowired
     private UserRepository userRepository; // JPA repository
 
@@ -42,4 +42,6 @@ public class CustomUserDetailsService implements UserDetailsService {
                 .map(role -> new SimpleGrantedAuthority("GROUP_" + role.getName()))
                 .collect(Collectors.toList());
     }
+*/
 }
+
