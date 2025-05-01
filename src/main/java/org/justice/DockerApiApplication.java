@@ -10,8 +10,7 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 @SpringBootApplication
 public class DockerApiApplication {
 
-    @Autowired
-    private GroupRepository groupRepository;
+
     public static void main(String[] args) {
         SpringApplication.run(DockerApiApplication.class, args);
     }
