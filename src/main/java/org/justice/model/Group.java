@@ -22,11 +22,6 @@ public class Group {
     private int priority;
 
     @ManyToMany(fetch = FetchType.EAGER)
-    @JoinTable(
-            name = "group_permission",
-            joinColumns = @JoinColumn(name = "group_id"),
-            inverseJoinColumns = @JoinColumn(name = "permission_id")
-    )
     private Set<Permission> permissions;
     private String name;
 
