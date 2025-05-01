@@ -14,9 +14,10 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
-@Configuration
-@EnableWebSecurity
+
+
 public class SecurityConfig {
+/*
     @Autowired
     private JwtUtil jwtUtil;
     @Autowired private CustomUserDetailsService userDetailsService;
@@ -43,4 +44,5 @@ public class SecurityConfig {
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
+*/
 }
