@@ -1,0 +1,20 @@
+networks:
+  mcnet:
+    external: true
+
+services:
+  apidb:
+    image: mysql:latest
+    container_name: apidb
+    user: 0:0
+    volumes:
+      - ./init.sql:/data/application/init.sql
+      - ./data:/var/lib/mysql/
+    environment:
+      TZ: Europe/Budapest
+      MYSQL_ROOT_PASSWORD: dockerapi
+      MYSQL_DATABASE: apidb
+    networks:
+      - mcnet
+    working_dir: /data
+    restart: unless-stopped
