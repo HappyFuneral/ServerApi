@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
 
-@Component
+
 public interface GroupRepository extends JpaRepository<Group, Long> {
     Optional<Group> findByName(String name);
 }
