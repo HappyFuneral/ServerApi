@@ -3,7 +3,7 @@ networks:
     external: true
 
 services:
-  apidb:
+  appdb:
     image: mysql:latest
     container_name: appdb
     user: 0:0
