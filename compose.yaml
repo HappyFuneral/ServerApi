@@ -15,8 +15,7 @@ services:
     networks:
       - mcnet
     user: 0:0
-    depends_on:
-      - appdb
+
   frontend:
     build:
       context: .
