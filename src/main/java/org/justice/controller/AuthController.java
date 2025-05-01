@@ -21,7 +21,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
-    @Autowired
+  /*  @Autowired
     private UserRepository userRepo;
     @Autowired private GroupRepository groupRepo;
     @Autowired private PasswordEncoder encoder;
@@ -45,4 +45,5 @@ public class AuthController {
         }
         return ResponseEntity.ok(Map.of("token", jwtUtil.generateToken(user.getUsername())));
     }
+    */
 }
