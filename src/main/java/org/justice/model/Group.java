@@ -17,10 +17,16 @@ import java.util.Set;
 @NoArgsConstructor
 public class Group {
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private int priority;
+
     @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+            name = "group_permission",
+            joinColumns = @JoinColumn(name = "group_id"),
+            inverseJoinColumns = @JoinColumn(name = "permission_id")
+    )
     private Set<Permission> permissions;
     private String name;
 
