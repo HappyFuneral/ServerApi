@@ -11,6 +11,6 @@ public class CorsConfiguration implements WebMvcConfigurer {
         registry.addMapping("/**")
                 .allowedOrigins("http://oldmestermc.hu:3001")
                 .allowedMethods("*")
-                .allowedOrigins("*");
+                .allowCredentials(true);
     }
 }
