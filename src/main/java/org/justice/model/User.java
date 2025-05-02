@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -22,10 +23,10 @@ public class User {
     private String password;
     private boolean enabled;
     @ManyToMany(fetch = FetchType.EAGER)
-    private Set<Permission> permissions;
+    private Set<Permission> permissions = new HashSet<>();;
 
     @ManyToMany(fetch = FetchType.EAGER)
-    private Set<Role> roles;
+    private Set<Role> roles = new HashSet<>();
 
 }
 

@@ -21,7 +21,7 @@ public class Role {
     private int priority;
 
     @ManyToMany(fetch = FetchType.EAGER)
-    private Set<Permission> permissions;
+    private Set<Permission> permissions = new HashSet<>();;
     private String name;
 
     public Role(String name){
