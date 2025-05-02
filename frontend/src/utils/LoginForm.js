@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import axiosInstance from "../axiosInstance";
 
 export default function LoginForm() {
-    const [email, setEmail] = useState("");
+    const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const navigate = useNavigate();
@@ -15,7 +15,7 @@ export default function LoginForm() {
 
         try {
             const response = await axiosInstance.post("/api/auth/login", {
-                email,
+                username,
                 password,
             });
 
@@ -30,10 +30,10 @@ export default function LoginForm() {
     return (
         <form onSubmit={handleLogin} className="space-y-4">
             <input
-                type="email"
-                placeholder="Email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                type="text"
+                placeholder="Username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
                 className="border p-2 w-full"
                 required
             />
