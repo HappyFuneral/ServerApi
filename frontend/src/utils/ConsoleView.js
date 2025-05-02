@@ -11,42 +11,69 @@ function ConsoleView() {
     const [logs, setLogs] = useState('');
     const [selectedService, setSelectedService] = useState('');
     const [statusMessage, setStatusMessage] = useState('');
+    const token = localStorage.getItem("accessToken");
 
     useEffect(() => {
-        fetch(`${API_BASE}`)
+        fetch(`${API_BASE}`,{
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        })
             .then(res => res.json())
             .then(setProjects);
     }, []);
 
     const fetchServices = async () => {
         if (!selectedProject) return;
-        const res = await fetch(`${API_BASE}/${selectedProject}/services`);
+        const res = await fetch(`${API_BASE}/${selectedProject}/services` ,{
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        });
         const data = await res.json();
         setServices(data.services);
     };
 
     const fetchContainers = async () => {
         if (!selectedProject) return;
-        const res = await fetch(`${API_BASE}/${selectedProject}/containers`);
+        const res = await fetch(`${API_BASE}/${selectedProject}/containers`,{
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        });
         const data = await res.json();
         setContainers(data);
     };
 
     const fetchLogs = async (service) => {
         setSelectedService(service);
-        const res = await fetch(`${API_BASE}/${selectedProject}/logs`);
+        const res = await fetch(`${API_BASE}/${selectedProject}/logs`,{
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        });
         const data = await res.json();
         setLogs(data || 'Nincs log.');
     };
 
     const composeUp = async () => {
-        await fetch(`${API_BASE}/${selectedProject}/up`, { method: 'POST' });
+        await fetch(`${API_BASE}/${selectedProject}/up`, {
+            method: 'POST' ,
+            headers: {
+                Authorization: `Bearer ${token}`,
+            }
+        });
         setStatusMessage('✅ Konténerek elindítva');
         fetchContainers();
     };
 
     const composeDown = async () => {
-        await fetch(`${API_BASE}/${selectedProject}/down`, { method: 'POST' });
+        await fetch(`${API_BASE}/${selectedProject}/down`, {
+            method: 'POST' ,
+            headers: {
+                Authorization: `Bearer ${token}`,
+            }
+        });
         setStatusMessage('🛑 Konténerek leállítva');
         setContainers([]);
     };
