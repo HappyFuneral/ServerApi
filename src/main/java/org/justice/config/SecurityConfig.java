@@ -22,22 +22,21 @@ public class SecurityConfig {
     @Autowired private CustomUserDetailsService userDetailsService;
 
 
-
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-              http
+        http
                 .csrf(AbstractHttpConfigurer::disable)
-                .authorizeHttpRequests(
-                        authorize -> authorize
-                                .requestMatchers("/api/auth/**")
-                                .permitAll())
-                .authorizeHttpRequests(
-                        authorize -> authorize.anyRequest().authenticated())
+                .authorizeHttpRequests(authorize -> authorize
+                        // A loginhoz és regisztrációhoz tartozó API-kat engedélyezzük
+                        .requestMatchers("/api/auth/**").permitAll()
+                        // Az összes többi kérés engedélyezése, ha be vagyunk jelentkezve
+                        .anyRequest().authenticated()
+                )
+                // Ide jön az egyedi JWT szűrő hozzáadása
                 .addFilterBefore(new JwtAuthFilter(jwtUtil, userDetailsService), UsernamePasswordAuthenticationFilter.class);
+
         return http.build();
     }
-
-
 
     @Bean
     public PasswordEncoder passwordEncoder() {
