@@ -9,8 +9,8 @@ public class CorsConfiguration implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")
-                .allowedOrigins("*")
+                .allowedOrigins("http://oldmestermc.hu:3001")
                 .allowedMethods("*")
-                .allowCredentials(false);
+                .allowCredentials(true);
     }
 }
