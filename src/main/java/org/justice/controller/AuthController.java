@@ -58,7 +58,7 @@ public class AuthController {
         if (!encoder.matches(login.getPassword(), user.getPassword())) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials");
         }
-        return ResponseEntity.ok(Map.of("token", jwtUtil.generateToken(user.getUsername())));
+        return ResponseEntity.ok(Map.of("accessToken", jwtUtil.generateToken(user.getUsername())));
     }
     @GetMapping("/validateToken")
     public ResponseEntity<?> validateToken(@RequestHeader("Authorization") String token) {
