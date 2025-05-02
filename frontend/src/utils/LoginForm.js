@@ -22,7 +22,7 @@ export default function LoginForm() {
             const accessToken = response.data.accessToken;
             localStorage.setItem("accessToken", accessToken);
             console.log(accessToken)
-            navigate("/dashboard");
+            setError(accessToken)
         } catch (err) {
             setError(err.response?.data?.message || "Bejelentkezési hiba");
         }
