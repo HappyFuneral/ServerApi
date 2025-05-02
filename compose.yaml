@@ -31,7 +31,6 @@ services:
     container_name: appdb
     user: 0:0
     volumes:
-      - ./database/init.sql:/var/lib/mysql//init.sql
       - ./database/data:/var/lib/mysql/
     environment:
       TZ: Europe/Budapest
