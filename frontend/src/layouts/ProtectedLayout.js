@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import axiosInstance from "../axiosInstance";
+
 
 export default function ProtectedLayout({ children }) {
     const [loading, setLoading] = useState(true);
@@ -16,7 +17,7 @@ export default function ProtectedLayout({ children }) {
             }
 
             try {
-                await axios.get("http://localhost:8080/api/auth/validate", {
+                await axiosInstance().get("/api/auth/validateToken", {
                     headers: {
                         Authorization: `Bearer ${token}`,
                     },
