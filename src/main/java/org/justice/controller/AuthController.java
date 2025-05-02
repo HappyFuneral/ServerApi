@@ -26,7 +26,11 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody User user) {
-        // Jelszó titkosítása
+        boolean isExistUser = userRepo.findByUsername(user.getUsername()).isPresent();
+
+        if (isExistUser) {
+            return ResponseEntity.ok("User is exist");
+        }
         user.setPassword(encoder.encode(user.getPassword()));
 
         // Szerepkör beállítása
