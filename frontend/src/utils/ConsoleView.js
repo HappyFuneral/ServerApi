@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import '../App.css';
+import axiosInstance from '../axiosInstance'; // Importáljuk az axiosInstance-t
 
-const API_BASE = 'http://api.oldmestermc.hu/api/compose';
-const API2_BASE = 'http://api.oldmestermc.hu/api/docker';
+const API_BASE = '/api/compose';
+
 function ConsoleView() {
     const [projects, setProjects] = useState([]);
     const [selectedProject, setSelectedProject] = useState('');
@@ -11,71 +12,68 @@ function ConsoleView() {
     const [logs, setLogs] = useState('');
     const [selectedService, setSelectedService] = useState('');
     const [statusMessage, setStatusMessage] = useState('');
-    const token = localStorage.getItem("accessToken");
 
     useEffect(() => {
-        fetch(`${API_BASE}`,{
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-        })
-            .then(res => res.json())
-            .then(setProjects);
+        const fetchProjects = async () => {
+            try {
+                const res = await axiosInstance.get(`${API_BASE}`);
+                setProjects(res.data);
+            } catch (error) {
+                console.error("Error fetching projects:", error);
+            }
+        };
+        fetchProjects();
     }, []);
 
     const fetchServices = async () => {
         if (!selectedProject) return;
-        const res = await fetch(`${API_BASE}/${selectedProject}/services` ,{
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-        });
-        const data = await res.json();
-        setServices(data.services);
+        try {
+            const res = await axiosInstance.get(`${API_BASE}/${selectedProject}/services`);
+            setServices(res.data.services);
+        } catch (error) {
+            console.error("Error fetching services:", error);
+        }
     };
 
     const fetchContainers = async () => {
         if (!selectedProject) return;
-        const res = await fetch(`${API_BASE}/${selectedProject}/containers`,{
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-        });
-        const data = await res.json();
-        setContainers(data);
+        try {
+            const res = await axiosInstance.get(`${API_BASE}/${selectedProject}/containers`);
+            setContainers(res.data);
+        } catch (error) {
+            console.error("Error fetching containers:", error);
+        }
     };
 
     const fetchLogs = async (service) => {
         setSelectedService(service);
-        const res = await fetch(`${API_BASE}/${selectedProject}/logs`,{
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-        });
-        const data = await res.json();
-        setLogs(data || 'Nincs log.');
+        try {
+            const res = await axiosInstance.get(`${API_BASE}/${selectedProject}/logs`);
+            setLogs(res.data || 'Nincs log.');
+        } catch (error) {
+            console.error("Error fetching logs:", error);
+            setLogs('Hiba történt a logok lekérésekor.');
+        }
     };
 
     const composeUp = async () => {
-        await fetch(`${API_BASE}/${selectedProject}/up`, {
-            method: 'POST' ,
-            headers: {
-                Authorization: `Bearer ${token}`,
-            }
-        });
-        setStatusMessage('✅ Konténerek elindítva');
-        fetchContainers();
+        try {
+            await axiosInstance.post(`${API_BASE}/${selectedProject}/up`);
+            setStatusMessage('✅ Konténerek elindítva');
+            fetchContainers();
+        } catch (error) {
+            console.error("Error starting containers:", error);
+        }
     };
 
     const composeDown = async () => {
-        await fetch(`${API_BASE}/${selectedProject}/down`, {
-            method: 'POST' ,
-            headers: {
-                Authorization: `Bearer ${token}`,
-            }
-        });
-        setStatusMessage('🛑 Konténerek leállítva');
-        setContainers([]);
+        try {
+            await axiosInstance.post(`${API_BASE}/${selectedProject}/down`);
+            setStatusMessage('🛑 Konténerek leállítva');
+            setContainers([]);
+        } catch (error) {
+            console.error("Error stopping containers:", error);
+        }
     };
 
     const handleProjectChange = (e) => {
@@ -140,10 +138,7 @@ function ConsoleView() {
                     {logs && (
                         <div className="log-section">
                             <h2>📜 Logok: {selectedService}</h2>
-                            <pre>{logs.map(log =>
-                                (
-                                    <p>{log}</p>
-                                ))}</pre>
+                            <pre>{logs}</pre>
                         </div>
                     )}
                 </>

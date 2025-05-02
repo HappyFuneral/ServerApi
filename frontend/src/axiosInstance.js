@@ -8,4 +8,21 @@ const axiosInstance = axios.create({
     },
 });
 
+// Request interceptor hozzáadása
+axiosInstance.interceptors.request.use(
+    (config) => {
+        const token = localStorage.getItem('accessToken'); // Token lekérése a localStorage-ból
+        if (token) {
+            // Ha van token, hozzáadjuk az Authorization header-t
+            config.headers['Authorization'] = `Bearer ${token}`;
+        }
+        return config;
+    },
+    (error) => {
+        return Promise.reject(error);
+    }
+);
+
+export default axiosInstance;
+
 export default axiosInstance;
