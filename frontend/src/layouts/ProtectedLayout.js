@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axiosInstance from "../axiosInstance";
+import axios from "axios";
 
 
 export default function ProtectedLayout({ children }) {
@@ -17,7 +18,7 @@ export default function ProtectedLayout({ children }) {
             }
 
             try {
-                await axiosInstance().get("/api/auth/validateToken", {
+                await axios.get("http://oldmestermc.hu/api/auth/validateToken", {
                     headers: {
                         Authorization: `Bearer ${token}`,
                     },
